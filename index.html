@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcard Fake News</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#121212;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+.flashcard{
+    width: 900px;
+    height: 1000px;
+    perspective: 2000px;
+}
+
+.flashcard-inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transition:transform 0.8s;
+    transform-style:preserve-3d;
+}
+
+.flashcard:hover .flashcard-inner{
+    transform:rotateY(180deg);
+}
+
+.frente,
+.verso{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:15px;
+    backface-visibility:hidden;
+    overflow:hidden;
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.frente{
+    background:#c62828;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+    box-sizing:border-box;
+    text-align:center;
+}
+
+.frente img{
+    width: 80%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.verso{
+    background:#2e7d32;
+    color:white;
+    transform:rotateY(180deg);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+    box-sizing:border-box;
+    text-align:center;
+}
+
+h2{
+    margin-bottom:20px;
+}
+
+p{
+    font-size:18px;
+    line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flashcard">
+    <div class="flashcard-inner">
+
+        <!-- Frente: Fake News -->
+        <div class="frente">
+            <img src="https://static.todamateria.com.br/upload/pi/ng/pinguim01-cke.jpg" alt="Pinguim">
+
+            <h2>🚨 FAKE NEWS</h2>
+            <p>
+                "Pinguins conseguem voar como pássaros e
+                atravessam continentes pelo céu durante
+                suas migrações."
+            </p>
+        </div>
+
+        <!-- Verso: Esclarecimento -->
+        <div class="verso">
+            <h2>✅ ESCLARECIMENTO</h2>
+            <p>
+                Isso é falso. Pinguins não voam.
+                Suas asas evoluíram para funcionar como
+                nadadeiras, permitindo que sejam excelentes
+                nadadores e mergulhadores.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
